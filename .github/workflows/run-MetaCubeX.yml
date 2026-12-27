@@ -1,0 +1,136 @@
+name: Build geodata-MetaCubeX
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - name: Set variables
+        run: |
+          echo "update_version=$(date -d '+8 hours' '+%Y-%m-%d %H:00')" >> ${GITHUB_ENV}
+          echo "domains_download_url=https://raw.githubusercontent.com/rts600/domain-list/domains-MetaCubeX" >> ${GITHUB_ENV}
+        shell: bash
+
+      - name: Clone Repository
+        uses: actions/checkout@v7
+
+      - name: Checkout rts600/domain-list
+        uses: actions/checkout@v7
+        with:
+          repository: rts600/domain-list
+          path: custom
+
+      - name: Checkout v2fly/domain-list-community
+        uses: actions/checkout@v7
+        with:
+          repository: v2fly/domain-list-community
+          path: community
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '>=1.25.12'
+          cache-dependency-path: ./custom/go.sum
+
+      - name: Generate geodata
+        run: |
+          mkdir -p ./community/mydata/
+          archs1=(private ads ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix bilibili max tiktok spotify github facebook twitter telegram onedrive proxy media cn)
+          archs2=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix github facebook twitter telegram onedrive proxy media gfwlist cn-lite)
+          archs3=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix github facebook twitter telegram onedrive proxy media cn-lite)
+          archs4=(ai bilibili proxy apple-cn cn-lite)
+
+          # Generate geosite-all.dat
+          cd ./community/
+          for arch1 in "${archs1[@]}"; do
+            curl -fsSL --retry 3 "${domains_download_url}/${arch1}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch1}"
+          done
+          
+          go run ./ --datapath=./mydata/ --outputname geosite-all.dat
+
+          # Generate geosite-full.dat
+          rm -f ./mydata/ads
+          go run ./ --datapath=./mydata/ --outputname geosite-full.dat
+
+          # Generate geosite.dat
+          rm -f ./mydata/*
+          for arch2 in "${archs2[@]}"; do
+            curl -fsSL --retry 3 "${domains_download_url}/${arch2}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch2}"
+          done
+          mv -f ./mydata/cn-lite ./mydata/cn
+          
+          go run ./ --datapath=./mydata/ --outputname geosite.dat
+          
+          # Generate geosite-lite.dat
+          rm -f ./mydata/*
+          for arch3 in "${archs3[@]}"; do
+            curl -fsSL --retry 3 "${domains_download_url}/${arch3}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch3}"
+          done
+          mv -f ./mydata/cn-lite ./mydata/cn
+          
+          go run ./ --datapath=./mydata/ --outputname geosite-lite.dat
+
+          # Generate geositemc2.dat
+          rm -f ./mydata/*
+          for arch4 in "${archs4[@]}"; do
+            curl -fsSL --retry 3 "${domains_download_url}/${arch4}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch4}"
+          done
+          mv -f ./mydata/cn-lite ./mydata/cn
+          mv -f ./mydata/apple-cn ./mydata/apple
+          mv -f ./mydata/proxy ./mydata/gfw
+          go run ./ --datapath=./mydata/ --outputname geositemc2.dat
+
+      - name: Move geodata files
+        run: |
+          mkdir -p ./mihomo/
+          cd ./community/ || exit 1
+          for file in $(ls *.dat); do
+            install -Dp "./${file}" ../mihomo/
+          done
+          rm -rf ../custom* ../community*
+
+      - name: Clear old Releases
+        run: |
+          gh release delete geosite-MetaCubeX --yes || true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release and upload assets
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          release_name: geosite-MetaCubeX
+          tag: geosite-MetaCubeX
+          overwrite: true
+          body: |
+            geosite文件更新于 ${{ env.update_version }}
+          file_glob: true
+          file: ./mihomo/*
+
+      - name: Commit and push branch
+        run: |
+          cd ./mihomo/ || exit 1
+          git init
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git checkout -b geosite-MetaCubeX
+          git add . && git commit -m "geosite文件更新于 ${update_version}"
+          git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git push -f origin geosite-MetaCubeX
+
+      - name: Purge jsDelivr CDN
+        run: |
+          cd ./mihomo/ || exit 1
+          for file in $(ls); do
+            curl -i "https://purge.jsdelivr.net/gh/${{ github.repository }}@geosite-MetaCubeX/${file}"
+          done
+
+      - name: Delete old workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 3
+          keep_minimum_runs: 1
