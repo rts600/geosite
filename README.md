@@ -8,7 +8,6 @@
  ✓ [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)<br>
  ✓ [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/blob/master/data)<br>
  ✓ [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash)<br>
- ✓ [ShellCrash/public/fake_ip_filter.list](https://github.com/juewuy/ShellCrash/blob/dev/public/fake_ip_filter.list)<br>
  ✓ [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master)<br>
 - 包含的类别表格中已详细列出
 - 每天凌晨 5 点（北京时间 UTC+8）自动构建
@@ -24,15 +23,15 @@
     <td width="18%" align="center"><b>GitHub Proxy源</b></td>
   </tr>
   <tr>
-    <td>geosite-all.dat<br> - 4.92 MB</td>
-    <td><code>private</code>、<code>ads</code>、<code>ai</code>、<code>apple</code>、<code>apple-cn</code>、<code>microsoft</code>、<code>microsoft-cn</code>、<code>google</code>、<code>youtube</code>、<code>netflix</code>、<code>bilibili</code>、<code>max</code>、<code>tiktok</code>、<code>spotify</code>、<code>github</code>、<code>facebook</code>、<code>twitter</code>、<code>telegram</code>、<code>onedrive</code>、<code>microsoft-cn</code>、<code>apple-cn</code>、<code>google-cn</code>、<code>games-cn</code>、<code>games</code>、<code>proxy</code>、<code>media</code>、<code>gfwlist</code>、<code>cn</code></td>
+    <td>geosite-all.dat<br> - 5.01 MB</td>
+    <td><code>private</code>、<code>ads</code>、<code>ai</code>、<code>apple</code>、<code>apple-cn</code>、<code>microsoft</code>、<code>microsoft-cn</code>、<code>games</code>、<code>games-cn</code>、<code>google</code>、<code>youtube</code>、<code>netflix</code>、<code>disney</code>、<code>primevideo</code>、<code>appletv</code>、<code>bilibili</code>、<code>biliintl</code>、<code>max</code>、<code>tiktok</code>、<code>spotify</code>、<code>github</code>、<code>facebook</code>、<code>twitter</code>、<code>telegram</code>、<code>onedrive</code>、<code>proxy</code>、<code>media</code>、<code>gfwlist</code>、<code>cn</code></td>
     <td align="center"><a href="https://github.com/rts600/geosite/releases/download/mihomo/geosite-all.dat">下载</a></td>
     <td align="center"><a href="https://cdn.jsdelivr.net/gh/rts600/geosite@mihomo/geosite-all.dat">下载</a></td>
     <td align="center"><a href="https://ghfast.top/https://github.com/rts600/geosite/releases/download/mihomo/geosite-all.dat">下载</a></td>
   </tr>
   <tr>
     <td>geosite-full.dat<br> - 2.56 MB</td>
-    <td><code>private</code>、<del><code>ads</code></del>、<code>ai</code>、<code>apple</code>、<code>apple-cn</code>、<code>microsoft</code>、<code>microsoft-cn</code>、<code>google</code>、<code>youtube</code>、<code>netflix</code>、<code>bilibili</code>、<code>max</code>、<code>tiktok</code>、<code>spotify</code>、<code>github</code>、<code>facebook</code>、<code>twitter</code>、<code>telegram</code>、<code>onedrive</code>、<code>microsoft-cn</code>、<code>apple-cn</code>、<code>google-cn</code>、<code>games-cn</code>、<code>games</code>、<code>proxy</code>、<code>media</code>、<code>gfwlist</code>、<code>cn</code></td>
+    <td><code>private</code>、<del><code>ads</code></del>、<code>ad</code>、<code>ai</code>、<code>apple</code>、<code>apple-cn</code>、<code>microsoft</code>、<code>microsoft-cn</code>、<code>games</code>、<code>games-cn</code>、<code>google</code>、<code>youtube</code>、<code>netflix</code>、<code>disney</code>、<code>primevideo</code>、<code>appletv</code>、<code>bilibili</code>、<code>biliintl</code>、<code>max</code>、<code>tiktok</code>、<code>spotify</code>、<code>github</code>、<code>facebook</code>、<code>twitter</code>、<code>telegram</code>、<code>onedrive</code>、<code>proxy</code>、<code>media</code>、<code>gfwlist</code>、<code>cn</code></td>
     <td align="center"><a href="https://github.com/rts600/geosite/releases/download/mihomo/geosite-full.dat">下载</a></td>
     <td align="center"><a href="https://cdn.jsdelivr.net/gh/rts600/geosite@mihomo/geosite-full.dat">下载</a></td>
     <td align="center"><a href="https://ghfast.top/https://github.com/rts600/geosite/releases/download/mihomo/geosite-full.dat">下载</a></td>
