@@ -37,38 +37,43 @@ jobs:
       - name: Generate geodata
         run: |
           mkdir -p ./community/mydata/
-          archs1=(private ads ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix bilibili max tiktok spotify github facebook twitter telegram onedrive proxy media cn)
-          archs2=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix github facebook twitter telegram onedrive proxy media gfwlist cn-lite)
-          archs3=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix github facebook twitter telegram onedrive proxy media cn-lite)
+          archs1=(private ads ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix disney primevideo appletv bilibili biliintl max tiktok spotify github facebook twitter telegram onedrive proxy media gfwlist cn)
+          archs2=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix disney primevideo appletv bilibili biliintl max tiktok spotify github facebook twitter telegram onedrive proxy media gfwlist cn)
+          archs3=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix disney primevideo appletv bilibili biliintl max tiktok spotify github facebook twitter telegram onedrive proxy media gfwlist cn-lite)
+          archs4=(private ad ai apple apple-cn microsoft microsoft-cn games games-cn google youtube netflix github facebook twitter telegram onedrive proxy media cn-lite)
 
           # Generate geosite-all.dat
           cd ./community/
           for arch1 in "${archs1[@]}"; do
             curl -fsSL --retry 3 "${domains_download_url}/${arch1}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch1}"
           done
-          
+
           go run ./ --datapath=./mydata/ --outputname geosite-all.dat
 
           # Generate geosite-full.dat
-          rm -f ./mydata/ads
-          go run ./ --datapath=./mydata/ --outputname geosite-full.dat
-
-          # Generate geosite.dat
           rm -f ./mydata/*
           for arch2 in "${archs2[@]}"; do
             curl -fsSL --retry 3 "${domains_download_url}/${arch2}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch2}"
           done
-          mv -f ./mydata/cn-lite ./mydata/cn
-          
-          go run ./ --datapath=./mydata/ --outputname geosite.dat
-          
-          # Generate geosite-lite.dat
+
+          go run ./ --datapath=./mydata/ --outputname geosite-full.dat
+
+          # Generate geosite.dat
           rm -f ./mydata/*
           for arch3 in "${archs3[@]}"; do
             curl -fsSL --retry 3 "${domains_download_url}/${arch3}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch3}"
           done
-          mv -f ./mydata/cn-lite ./mydata/cn
-          
+          [ -f "./mydata/cn-lite" ] && mv -f ./mydata/cn-lite ./mydata/cn
+
+          go run ./ --datapath=./mydata/ --outputname geosite.dat
+
+          # Generate geosite-lite.dat
+          rm -f ./mydata/*
+          for arch4 in "${archs4[@]}"; do
+            curl -fsSL --retry 3 "${domains_download_url}/${arch4}.list" | grep -E '^DOMAIN,|^DOMAIN-SUFFIX,|^DOMAIN-KEYWORD,' | sed -e 's/^DOMAIN-SUFFIX,//' -e 's/^DOMAIN,/full:/' -e 's/^DOMAIN-KEYWORD,/keyword:/' > "./mydata/${arch4}"
+          done
+          [ -f "./mydata/cn-lite" ] && mv -f ./mydata/cn-lite ./mydata/cn
+
           go run ./ --datapath=./mydata/ --outputname geosite-lite.dat
 
       - name: Move geodata files
