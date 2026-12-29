@@ -10,7 +10,7 @@
  ✓ [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash)<br>
  ✓ [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list/blob/master)<br>
 - 包含的类别表格中已详细列出
-- 每天凌晨 5 点（北京时间 UTC+8）自动构建
+- 不定时构建
 
 ### 2. 文件下载
 - **文件包含的类别和下载地址：**
